@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "name": "Ansh Chhikara",
+    "pageTitle": "Ansh Chhikara · AI Engineer",
+    "description": "Computer science student in Gurugram, India, building LLM agents, RAG systems and the evals that test them.",
+    "location": "Gurugram, India",
+    "email": "chikaraansh0@gmail.com",
+    "footerTagline": "Template by Ahmad Albarqawi (MIT)",
+    "footerTaglineLink": "Template by Ahmad Albarqawi",
+    "footerTaglineUrl": "https://github.com/Barqawiz/ahmadai"
+  },
+  "heroSimulation": { "mode": "dag", "modes": ["dag"], "showSettings": false, "showHowTo": false },
+  "navigation": [
+    { "id": "projects", "label": "Projects" },
+    { "id": "experience", "label": "Open Source" },
+    { "id": "academic", "label": "Education" }
+  ],
+  "quickLinks": [
+    { "label": "GitHub", "icon": "./assets/logos/github-mark.svg", "url": "https://github.com/AnshChhikara001" },
+    { "label": "LinkedIn", "icon": "./assets/logos/linkedin-mark.svg", "url": "https://www.linkedin.com/in/ansh-chhikara-961175369" },
+    { "label": "LeetCode", "url": "https://leetcode.com/u/Ansh_chhikara_01" }
+  ],
+  "metrics": [],
+  "sections": {
+    "projects": { "title": "Projects", "hint": "", "files": [] },
+    "experience": {
+      "title": "Open Source",
+      "hint": "Click to expand",
+      "files": ["./content/experience/01-jenkins.md"]
+    },
+    "academic": { "title": "Education", "hint": "", "files": ["./content/academic/01-btech.md"] }
+  }
+}

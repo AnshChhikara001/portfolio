@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ansh Chhikara · AI Engineer</title>
+  <meta name="description" content="Computer science student in Gurugram, India, building LLM agents, RAG systems and the evals that test them." />
+  <meta name="author" content="Ansh Chhikara" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ansh Chhikara · AI Engineer" />
+  <meta property="og:description" content="LLM agents, RAG systems and the evals that test them." />
+  <link rel="icon" type="image/svg+xml" href="./assets/social/favicon.svg" />
+  <link rel="alternate" type="text/plain" href="./llms.txt" title="llms.txt" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@500,600&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css?v=20261223d" />
+  <script>
+    try {
+      if (localStorage.getItem('portfolio_surface') === 'lab') {
+        document.documentElement.dataset.surface = 'lab';
+      }
+    } catch (_) {}
+  </script>
+</head>
+<body>
+  <!-- Top Reading Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Sticky Glass Navigation with Gliding Active Pill -->
+  <div class="nav-wrap">
+    <nav class="pill-nav" id="pill-nav" aria-label="Primary Navigation">
+      <a href="#" class="brand" id="nav-brand">Ansh Chhikara</a>
+      <div class="nav-links-track" id="nav-links-track">
+        <span class="nav-glider" id="nav-glider" aria-hidden="true"></span>
+        <!-- Populated dynamically from content/site.json -->
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="btn-surface" id="btn-surface" aria-label="Toggle Warm Paper and Graphite Lab theme" title="Switch Paper / Graphite Lab">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.5" />
+            <path d="M8 1.75A6.25 6.25 0 0 1 8 14.25V1.75Z" fill="currentColor" />
+          </svg>
+        </button>
+        <button type="button" class="btn-mail" id="btn-copy-email">Copy Email</button>
+      </div>
+    </nav>
+  </div>
+
+  <main class="container">
+    <!-- Dynamic Hero with Subtle Interactive Multi-Agent Graph Mesh -->
+    <section class="hero" id="hero-section">
+      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <div class="hero-split" id="hero-split">
+          <div class="hero-main-col">
+            <span class="eyebrow hero-anim" id="hero-eyebrow"></span>
+            <h1 id="hero-headline"></h1>
+            <p class="hero-sub hero-anim" id="hero-sub"></p>
+            <div class="quick-links" id="quick-links"></div>
+          </div>
+          <aside class="hero-portrait-card hero-anim" id="hero-portrait-card" hidden></aside>
+        </div>
+        <div class="metrics-strip" id="metrics-strip"></div>
+      </div>
+    </section>
+
+    <!-- Projects (content/projects/*.md) -->
+    <section id="projects" class="section">
+      <div class="sec-head reveal-el">
+        <h2 id="proj-title">Open Source &amp; Products</h2>
+        <span class="sec-hint" id="proj-hint"></span>
+      </div>
+      <div class="proj-grid" id="projects-grid"></div>
+    </section>
+
+    <!-- Open source (content/experience/*.md) -->
+    <section id="experience" class="section">
+      <div class="sec-head reveal-el">
+        <h2 id="exp-title">Experience</h2>
+        <span class="sec-hint" id="exp-hint"></span>
+      </div>
+      <div class="acc-list" id="experience-list"></div>
+    </section>
+
+    <!-- Education (content/academic/*.md) -->
+    <section id="academic" class="section">
+      <div class="sec-head reveal-el">
+        <h2 id="acad-title">Academic, IEEE &amp; Talks</h2>
+        <span class="sec-hint" id="acad-hint"></span>
+      </div>
+      <div class="academic-split">
+        <div class="acad-left-stack" id="academic-list"></div>
+        <div id="credential-slot"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="arch-footer">
+    <div class="container footer-row">
+      <div class="footer-left">
+        <span id="footer-identity"></span>
+        <button type="button" class="footer-cmdk-tip" id="footer-cmdk-tip" aria-label="Open quick jump palette">
+          <kbd id="footer-cmdk-key">⌘K</kbd><span>Quick jump</span>
+        </button>
+      </div>
+      <span id="footer-tagline"></span>
+    </div>
+    <div class="footer-wordmark-wrap" aria-hidden="true">
+      <div class="container">
+        <span class="footer-wordmark" id="footer-wordmark">ANSH CHHIKARA</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="cursor-pill" class="cursor-pill" aria-hidden="true"><span id="cursor-pill-text"></span></div>
+
+  <div id="cmdk-backdrop" class="cmdk-backdrop" hidden>
+    <div class="cmdk-modal" role="dialog" aria-modal="true" aria-label="Quick Navigation">
+      <div class="cmdk-input-wrap">
+        <span class="cmdk-prompt" aria-hidden="true">⌘</span>
+        <input type="text" id="cmdk-input" class="cmdk-input" placeholder="Search projects, open source, education..." autocomplete="off" spellcheck="false" />
+        <button type="button" class="cmdk-esc" id="cmdk-close">ESC</button>
+      </div>
+      <div class="cmdk-list" id="cmdk-list" role="listbox"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Published neural-canvas header module (npm via jsDelivr, with GitHub CDN & local fallbacks) -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/neural-canvas@0.1.2/dist/neural-canvas.min.js"
+    onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/Barqawiz/neural-canvas@v0.1.2/dist/neural-canvas.min.js';s.onerror=function(){var l=document.createElement('script');l.src='./js/vendor/neural-canvas.min.js';document.head.appendChild(l);};document.head.appendChild(s);"
+  ></script>
+  <!-- Optional offline/file:// bundle generated from ./content/ so local double-click works alongside GitHub Pages HTTP fetch -->
+  <script src="./js/content-fallback.js?v=20261223d"></script>
+  <script src="./js/app.js?v=20261223d"></script>
+</body>
+</html>

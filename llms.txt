@@ -1,0 +1,6 @@
+# Ansh Chhikara
+> Computer science student in Gurugram, India, building LLM agents, RAG systems and the evals that test them. Open to AI internships.
+
+- GitHub: https://github.com/AnshChhikara001
+- LinkedIn: https://www.linkedin.com/in/ansh-chhikara-961175369
+- LeetCode: https://leetcode.com/u/Ansh_chhikara_01
