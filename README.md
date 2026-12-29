@@ -1,6 +1,6 @@
 # Portfolio
 
-Ansh Chhikara's portfolio site. Static files, no build step.
+Ansh Chhikara's portfolio site: https://anshchhikara.vercel.app. Static files, no build step. Vercel deploys each push to `main`.
 
 - Edit text in `content/`. `content/site.json` lists the links, the numbers and the files each section shows. A section with no files is hidden.
 - Add a project: put a `.md` file in `content/projects/` and add its path to `sections.projects.files`.
