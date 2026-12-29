@@ -28,7 +28,7 @@
     },
     {
       "id": "process",
-      "label": "How I Work"
+      "label": "How I Build"
     },
     {
       "id": "certificates",
@@ -40,6 +40,11 @@
     }
   ],
   "quickLinks": [
+    {
+      "label": "Resume",
+      "variant": "dark",
+      "url": "./assets/resume/Ansh-Chhikara-Resume.pdf"
+    },
     {
       "label": "GitHub",
       "icon": "./assets/logos/github-mark.svg",
@@ -66,16 +71,28 @@
   ],
   "metrics": [
     {
+      "name": "mcp-guard",
       "value": "18 → 0",
-      "label": "Successful attacks on an AI agent, out of 47 tried · mcp-guard"
+      "label": "I ran 47 attacks on a bank's AI support agent (a test setup). 18 worked without mcp-guard. None worked with it.",
+      "viz": "attacks",
+      "url": "https://github.com/AnshChhikara001/mcp-guard",
+      "linkLabel": "mcp-guard code on GitHub"
     },
     {
-      "value": "93-97%",
-      "label": "Expected files found, against 69% with one search · repolens"
+      "name": "repolens",
+      "value": "93–97%",
+      "label": "Share of the right code files my agent found when asked about a codebase. A single search found 69%. (Claude Sonnet 5)",
+      "viz": "recall",
+      "url": "https://github.com/AnshChhikara001/repolens",
+      "linkLabel": "repolens code on GitHub"
     },
     {
+      "name": "Open source",
       "value": "3 merged",
-      "label": "Pull requests in Jenkins and OWASP projects"
+      "label": "Code changes accepted by the Jenkins and OWASP projects.",
+      "viz": "merges",
+      "url": "https://github.com/AnshChhikara001",
+      "linkLabel": "Ansh Chhikara on GitHub"
     }
   ],
   "sections": {
@@ -103,14 +120,16 @@
       ]
     },
     "process": {
-      "title": "How I work with AI",
+      "title": "How I build",
       "hint": "",
+      "lead": "One real feature of mcp-guard, from the idea to the test. I start with the whole project, build one small piece, then test the whole project again. Select a step to see it on GitHub.",
       "files": [
-        "./content/process/01-question.md",
-        "./content/process/02-spec.md",
-        "./content/process/03-tickets.md",
-        "./content/process/04-build.md",
-        "./content/process/05-review.md"
+        "./content/build/01-idea.md",
+        "./content/build/02-spec.md",
+        "./content/build/03-ticket.md",
+        "./content/build/04-code.md",
+        "./content/build/05-decision.md",
+        "./content/build/06-eval.md"
       ]
     },
     "certificates": {

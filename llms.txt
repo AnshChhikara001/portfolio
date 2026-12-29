@@ -1,6 +1,9 @@
 # Ansh Chhikara
 > Computer science student in Gurugram, India, building LLM agents, RAG systems and the evals that test them. Open to AI internships.
 
+## Resume
+- PDF: https://anshchhikara.vercel.app/assets/resume/Ansh-Chhikara-Resume.pdf
+
 ## Projects
 - mcp-guard, a security gateway for AI agents: https://github.com/AnshChhikara001/mcp-guard (recorded demo: https://mcp-guard-topaz.vercel.app)
 - repolens, code Q&A where every claim cites file and line: https://github.com/AnshChhikara001/repolens (live demo: https://repolens-4g41.onrender.com)

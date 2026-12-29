@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const CACHE_VER = '20261229a';
+  const CACHE_VER = '20261229b';
   const STORAGE_SURFACE_KEY = 'portfolio_surface';
   const STORAGE_SIM_MODE_KEY = 'portfolio_sim_mode';
 
@@ -178,33 +178,96 @@
       </div>`;
   }
 
-  function renderProjectCard(doc, index) {
+  // Small drawing of each result. The final state is the default, so it is right without motion.
+  function renderMetricViz(kind) {
+    if (kind === 'attacks') {
+      // 47 attacks: the first 18 worked without mcp-guard. They start red, then clear.
+      const dots = Array.from({ length: 47 }, (_, i) => {
+        const cx = 4 + (i % 12) * 9;
+        const cy = 4 + Math.floor(i / 12) * 9;
+        return i < 18
+          ? `<circle class="viz-hit" cx="${cx}" cy="${cy}" r="2.6" style="animation-delay:${(1.5 + i * 0.09).toFixed(2)}s" />`
+          : `<circle class="viz-dot" cx="${cx}" cy="${cy}" r="3" />`;
+      }).join('');
+      return `<svg class="metric-viz" viewBox="0 0 108 36" width="108" height="36" aria-hidden="true">${dots}</svg>`;
+    }
+    if (kind === 'recall') {
+      return `
+        <svg class="metric-viz" viewBox="0 0 108 36" width="108" height="36" aria-hidden="true">
+          <rect class="viz-dot" x="0" y="5" width="108" height="10" rx="3" />
+          <rect class="viz-one" x="0" y="5" width="74.5" height="10" rx="3" />
+          <rect class="viz-dot" x="0" y="21" width="108" height="10" rx="3" />
+          <rect class="viz-range" x="0" y="21" width="104.8" height="10" rx="3" />
+          <rect class="viz-agent" x="0" y="21" width="100.4" height="10" rx="3" />
+        </svg>`;
+    }
+    if (kind === 'merges') {
+      const one = x => `
+        <g transform="translate(${x} 4)">
+          <path d="M5 8v12M5 8c0 6 5 8 12 8" />
+          <circle cx="5" cy="5" r="3" /><circle cx="5" cy="23" r="3" /><circle cx="20" cy="16" r="3" />
+        </g>`;
+      return `<svg class="metric-viz viz-merge" viewBox="0 0 108 36" width="108" height="36" aria-hidden="true">${[8, 44, 80].map(one).join('')}</svg>`;
+    }
+    return '';
+  }
+
+  function renderMetric(m) {
+    return `
+      <div class="metric-box">
+        <div class="metric-name">
+          <span>${m.name}</span>
+          <a class="metric-gh" href="${m.url}" target="_blank" rel="noopener" aria-label="${m.linkLabel}" title="${m.linkLabel}">
+            <img class="chip-icon" src="./assets/logos/github-mark.svg?v=${CACHE_VER}" width="16" height="16" alt="" />
+          </a>
+        </div>
+        <div class="metric-head"><div class="metric-num">${m.value}</div>${renderMetricViz(m.viz)}</div>
+        <p class="metric-lbl">${m.label}</p>
+      </div>`;
+  }
+
+  function renderProjectPanel(doc) {
     const { meta, body } = doc;
     const paragraphs = body.split(/\n\s*\n/).map(p => `<p>${formatInlineMarkdown(p)}</p>`).join('');
-    const firstUrl = ((meta.links || [])[0] || '').split('|')[1] || '';
-    const shot = meta.image
-      ? `<a class="proj-shot" href="${firstUrl.trim()}" target="_blank" rel="noopener"><img src="${meta.image}" alt="${meta.imageAlt || meta.title}" width="1280" height="748" loading="lazy" /></a>`
+    const links = (meta.links || []).map(l => l.split('|').map(x => x.trim()));
+    const buttons = links.map(([label, url], i) =>
+      `<a class="btn-proj${i ? '' : ' btn-proj-main'}" href="${url}" target="_blank" rel="noopener">${label}</a>`).join('');
+    const learned = meta.learned
+      ? `<div class="proj-learned reveal-el">
+           <h4><span>What I learned</span>${meta.learnedTitle || ''}</h4>
+           <p>${formatInlineMarkdown(meta.learned)}</p>
+           ${renderLinks(meta.learnedLinks)}
+         </div>`
       : '';
     return `
-      <article class="proj-card spotlight-card reveal-el" style="transition-delay:${index * 85}ms">
-        <div>
-          ${shot}
+      <article class="proj-panel">
+        <div class="proj-text reveal-el">
           <span class="kept-kicker">${meta.eyebrow || ''}</span>
           <h3>${meta.title || ''}</h3>
           ${paragraphs}
           ${meta.stack ? `<p class="proj-stack">${meta.stack}</p>` : ''}
+          <div class="proj-actions">${buttons}</div>
         </div>
-        ${renderLinks(meta.links, 'margin-top:0;')}
+        <div class="proj-side">
+          <a class="proj-shot reveal-el" href="${links[0] ? links[0][1] : meta.image}" target="_blank" rel="noopener"><img src="${meta.image}" alt="${meta.imageAlt || meta.title}" width="1280" height="748" loading="lazy" /></a>
+          ${learned}
+        </div>
       </article>`;
   }
 
-  function renderProcessStep(doc) {
+  // One box of the "How I build" diagram. The whole box opens the real GitHub page.
+  function renderBuildStep(doc, index) {
     const { meta, body } = doc;
+    const [label, url] = (meta.link || '').split('|').map(x => x.trim());
+    const small = /small/i.test(meta.scope || '');
     return `
-      <li class="step reveal-el">
-        <span class="kept-kicker">${meta.step || ''}</span>
-        <h3>${meta.title || ''}</h3>
-        <p>${formatInlineMarkdown(body)}</p>
+      <li class="flow-step flow-${index + 1}${small ? ' flow-small' : ''}">
+        <a class="flow-box" href="${url}" target="_blank" rel="noopener">
+          <span class="flow-scope">${meta.scope || ''}</span>
+          <h3>${meta.title || ''}</h3>
+          <p>${formatInlineMarkdown(body)}</p>
+          <span class="flow-link">${label} ↗</span>
+        </a>
       </li>`;
   }
 
@@ -432,6 +495,28 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     onScroll();
+  }
+
+  // Soft snap: when a scroll stops just short of a project, finish the move.
+  // It only goes on in the scroll direction, so it never pulls the reader back.
+  function initProjectSettle() {
+    const mq = window.matchMedia('(min-width: 961px) and (min-height: 680px) and (hover: hover) and (prefers-reduced-motion: no-preference)');
+    const targets = [document.getElementById('projects'), ...document.querySelectorAll('.proj-panel + .proj-panel')].filter(Boolean);
+    let restY = window.scrollY;
+    let timer = null;
+    window.addEventListener('scroll', () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const dir = Math.sign(window.scrollY - restY);
+        restY = window.scrollY;
+        if (!mq.matches || !dir) return;
+        const near = targets.find(el => {
+          const left = (el.getBoundingClientRect().top - 72) * dir;
+          return left > 2 && left < window.innerHeight * 0.28;
+        });
+        if (near) near.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 160);
+    }, { passive: true });
   }
 
   /* ---------- 6. Reveal, KPI Counters & Data-Viz Micro-Animations ---------- */
@@ -897,9 +982,9 @@
       portraitEl.innerHTML = `
         <div class="portrait-stage">
           <div class="portrait-glare" aria-hidden="true"></div>
-          <img src="${heroDoc.meta.photo}" alt="${heroDoc.meta.photoAlt || site.meta.name}" draggable="false" />
-          ${heroDoc.meta.photoCaption ? `<p class="portrait-overlay-caption">${heroDoc.meta.photoCaption}</p>` : ''}
-        </div>`;
+          <img src="${heroDoc.meta.photo}" alt="${heroDoc.meta.photoAlt || site.meta.name}" width="960" height="960" draggable="false" />
+        </div>
+        ${heroDoc.meta.photoCaption ? `<p class="portrait-caption">${heroDoc.meta.photoCaption}</p>` : ''}`;
     }
 
     // Quick Links
@@ -915,11 +1000,7 @@
 
     // Result numbers
     if (!(site.metrics || []).length) document.getElementById('metrics-strip').remove();
-    else document.getElementById('metrics-strip').innerHTML = site.metrics.map(m => `
-      <div class="metric-box">
-        <div class="metric-head"><div class="metric-num">${m.value}</div></div>
-        <div class="metric-lbl">${m.label}</div>
-      </div>`).join('');
+    else document.getElementById('metrics-strip').innerHTML = site.metrics.map(renderMetric).join('');
 
     const loadDocs = async id => hasContent(id)
       ? Promise.all(site.sections[id].files.map(async f => parseMarkdownDoc(await loadText(f))))
@@ -933,7 +1014,7 @@
     const projDocs = await loadDocs('projects');
     if (projDocs.length) {
       setHead('projects', 'proj');
-      document.getElementById('projects-grid').innerHTML = projDocs.map(renderProjectCard).join('');
+      document.getElementById('projects-grid').innerHTML = projDocs.map(renderProjectPanel).join('');
     }
 
     // Open source
@@ -951,11 +1032,12 @@
       });
     }
 
-    // How I work
+    // How I build
     const processDocs = await loadDocs('process');
     if (processDocs.length) {
       setHead('process', 'process');
-      document.getElementById('process-list').innerHTML = processDocs.map(renderProcessStep).join('');
+      document.getElementById('process-list').innerHTML = processDocs.map(renderBuildStep).join('');
+      document.getElementById('process-lead').textContent = site.sections.process.lead || '';
     }
 
     // Certificates
@@ -986,6 +1068,7 @@
     // Activate Interactive Controllers & Simulation Engine
     initSurfaceIrisToggle();
     initScrollAndNavAnimations();
+    initProjectSettle();
     initRevealAndCounters();
     initTactilePhysics();
     const heroSim = await initHeroDataScienceLab(site.heroSimulation);
@@ -1050,6 +1133,11 @@
         run: () => { if (labController.copyEmail) labController.copyEmail(); }
       }
     );
+
+    const resume = (site.quickLinks || []).find(q => q.label === 'Resume');
+    if (resume) {
+      cmdEntries.push({ title: 'Resume (PDF)', kind: 'File', keywords: 'cv pdf download', run: () => window.open(resume.url, '_blank', 'noopener') });
+    }
 
     (site.navigation || []).forEach(nav => {
       cmdEntries.push({
