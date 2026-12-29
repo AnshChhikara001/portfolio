@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const CACHE_VER = '20261229c';
+  const CACHE_VER = '20261229d';
   const STORAGE_SURFACE_KEY = 'portfolio_surface';
   const STORAGE_SIM_MODE_KEY = 'portfolio_sim_mode';
 

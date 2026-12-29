@@ -4,7 +4,7 @@ Ansh Chhikara's portfolio site: https://anshchhikara.vercel.app. Static files, n
 
 - Edit text in `content/`. `content/site.json` lists the links, the numbers and the files each section shows. A section with no files is hidden.
 - Add a project: put a `.md` file in `content/projects/` and add its path to `sections.projects.files`.
-- After an edit in `content/`: run `python3 scripts/sync-fallback.py`, and raise the version (`20261229c`) in `index.html` and `js/app.js`.
+- After an edit in `content/`: run `python3 scripts/sync-fallback.py`, and raise the version (`20261229d`) in `index.html` and `js/app.js`.
 - `content/build/` holds the steps of the "How I build" diagram. Its layout in `css/style.css` expects six steps.
 - Preview: `python3 -m http.server 8000`, then open http://localhost:8000.
 
