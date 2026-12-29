@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/style.css?v=20261223d" />
+  <link rel="stylesheet" href="./css/style.css?v=20261229a" />
   <script>
     try {
       if (localStorage.getItem('portfolio_surface') === 'lab') {
@@ -85,6 +85,24 @@
       <div class="acc-list" id="experience-list"></div>
     </section>
 
+    <!-- How I work (content/process/*.md) -->
+    <section id="process" class="section">
+      <div class="sec-head reveal-el">
+        <h2 id="process-title">How I work with AI</h2>
+        <span class="sec-hint" id="process-hint"></span>
+      </div>
+      <ol class="steps" id="process-list"></ol>
+    </section>
+
+    <!-- Certificates (content/certificates/*.md) -->
+    <section id="certificates" class="section">
+      <div class="sec-head reveal-el">
+        <h2 id="cert-title">Certificates</h2>
+        <span class="sec-hint" id="cert-hint"></span>
+      </div>
+      <div class="cert-grid" id="certificates-grid"></div>
+    </section>
+
     <!-- Education (content/academic/*.md) -->
     <section id="academic" class="section">
       <div class="sec-head reveal-el">
@@ -93,7 +111,6 @@
       </div>
       <div class="academic-split">
         <div class="acad-left-stack" id="academic-list"></div>
-        <div id="credential-slot"></div>
       </div>
     </section>
 
@@ -137,7 +154,7 @@
     onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/Barqawiz/neural-canvas@v0.1.2/dist/neural-canvas.min.js';s.onerror=function(){var l=document.createElement('script');l.src='./js/vendor/neural-canvas.min.js';document.head.appendChild(l);};document.head.appendChild(s);"
   ></script>
   <!-- Optional offline/file:// bundle generated from ./content/ so local double-click works alongside GitHub Pages HTTP fetch -->
-  <script src="./js/content-fallback.js?v=20261223d"></script>
-  <script src="./js/app.js?v=20261223d"></script>
+  <script src="./js/content-fallback.js?v=20261229a"></script>
+  <script src="./js/app.js?v=20261229a"></script>
 </body>
 </html>

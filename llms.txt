@@ -1,6 +1,16 @@
 # Ansh Chhikara
 > Computer science student in Gurugram, India, building LLM agents, RAG systems and the evals that test them. Open to AI internships.
 
+## Projects
+- mcp-guard, a security gateway for AI agents: https://github.com/AnshChhikara001/mcp-guard (recorded demo: https://mcp-guard-topaz.vercel.app)
+- repolens, code Q&A where every claim cites file and line: https://github.com/AnshChhikara001/repolens (live demo: https://repolens-4g41.onrender.com)
+
+## Open source
+- Jenkins AI chatbot: https://github.com/jenkinsci/resources-ai-chatbot-plugin/pull/620 and https://github.com/jenkinsci/resources-ai-chatbot-plugin/pull/538
+- OWASP legacy2mcp: https://github.com/OWASP/legacy2mcp/pull/426
+
+## Links
 - GitHub: https://github.com/AnshChhikara001
 - LinkedIn: https://www.linkedin.com/in/ansh-chhikara-961175369
+- X: https://x.com/Ansh_chhikara01
 - LeetCode: https://leetcode.com/u/Ansh_chhikara_01

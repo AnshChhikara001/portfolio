@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const CACHE_VER = '20261223d';
+  const CACHE_VER = '20261229a';
   const STORAGE_SURFACE_KEY = 'portfolio_surface';
   const STORAGE_SIM_MODE_KEY = 'portfolio_sim_mode';
 
@@ -137,39 +137,6 @@
     }).join(' ');
   }
 
-  function renderMetricVizSvg(idx) {
-    if (idx === 0) {
-      // 80% time reclaimed: positive upward-sweeping 80% efficiency gauge arc + checkmark
-      // Semicircle r=19 -> arc length = pi * 19 = 59.69; 80% filled -> dashoffset = 11.94
-      return `
-        <svg class="metric-viz" viewBox="0 0 82 28" aria-hidden="true">
-          <path class="viz-area" d="M 37 24 A 19 19 0 0 1 75 24 Z" />
-          <path class="viz-track" d="M 37 24 A 19 19 0 0 1 75 24" stroke-width="3.2" stroke-linecap="round" />
-          <path class="viz-primary metric-gauge-arc" d="M 37 24 A 19 19 0 0 1 75 24" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="59.69" stroke-dashoffset="59.69" />
-          <polyline class="viz-primary metric-gauge-check" points="50.5,19.2 54.3,22.8 61.8,14.8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="opacity:0; transition:opacity 0.35s ease;" />
-        </svg>`;
-    }
-    if (idx === 1) {
-      // 153K+ cumulative package adoption curve
-      return `
-        <svg class="metric-viz" viewBox="0 0 82 28" aria-hidden="true">
-          <path class="viz-area" d="M 4 25 C 22 24, 34 21, 48 14 C 60 8, 68 5, 77 4 L 77 26 L 4 26 Z" />
-          <path class="viz-primary metric-spark-path" d="M 4 25 C 22 24, 34 21, 48 14 C 60 8, 68 5, 77 4" stroke-width="2" stroke-linecap="round" stroke-dasharray="90" stroke-dashoffset="90" />
-          <circle class="viz-dot lit-accent" cx="77" cy="4" r="2.8" />
-        </svg>`;
-    }
-    // 12 Live hospital sites constellation (6x2 matrix)
-    let dots = '';
-    for (let r = 0; r < 2; r++) {
-      for (let c = 0; c < 6; c++) {
-        const cx = 10 + c * 12.8;
-        const cy = 8 + r * 12;
-        dots += `<circle class="viz-dot hosp-dot" cx="${cx.toFixed(1)}" cy="${cy}" r="2.8" />`;
-      }
-    }
-    return `<svg class="metric-viz" viewBox="0 0 82 28" aria-hidden="true">${dots}</svg>`;
-  }
-
   function renderExperienceItem(doc, index) {
     const { meta, body } = doc;
     const isOpen = Boolean(meta.open);
@@ -213,19 +180,44 @@
 
   function renderProjectCard(doc, index) {
     const { meta, body } = doc;
-    const arBadge = meta.arabicBadge
-      ? `<div class="arabic-badge" lang="ar" dir="rtl">${meta.arabicBadge}</div>`
+    const paragraphs = body.split(/\n\s*\n/).map(p => `<p>${formatInlineMarkdown(p)}</p>`).join('');
+    const firstUrl = ((meta.links || [])[0] || '').split('|')[1] || '';
+    const shot = meta.image
+      ? `<a class="proj-shot" href="${firstUrl.trim()}" target="_blank" rel="noopener"><img src="${meta.image}" alt="${meta.imageAlt || meta.title}" width="1280" height="748" loading="lazy" /></a>`
       : '';
     return `
       <article class="proj-card spotlight-card reveal-el" style="transition-delay:${index * 85}ms">
         <div>
+          ${shot}
           <span class="kept-kicker">${meta.eyebrow || ''}</span>
           <h3>${meta.title || ''}</h3>
-          ${arBadge}
-          <p>${formatInlineMarkdown(body)}</p>
+          ${paragraphs}
+          ${meta.stack ? `<p class="proj-stack">${meta.stack}</p>` : ''}
         </div>
         ${renderLinks(meta.links, 'margin-top:0;')}
       </article>`;
+  }
+
+  function renderProcessStep(doc) {
+    const { meta, body } = doc;
+    return `
+      <li class="step reveal-el">
+        <span class="kept-kicker">${meta.step || ''}</span>
+        <h3>${meta.title || ''}</h3>
+        <p>${formatInlineMarkdown(body)}</p>
+      </li>`;
+  }
+
+  function renderCertificate(doc) {
+    const { meta } = doc;
+    return `
+      <a class="cert-card spotlight-card reveal-el" href="${meta.image}" target="_blank" rel="noopener">
+        <img src="${meta.image}" alt="${meta.imageAlt || meta.title}" loading="lazy" />
+        <div>
+          <span class="kept-kicker">${meta.eyebrow || ''}</span>
+          <h3>${meta.title || ''}</h3>
+        </div>
+      </a>`;
   }
 
   function renderAppDock(appsData) {
@@ -454,55 +446,6 @@
     }, { threshold: 0.1 });
 
     document.querySelectorAll('.reveal-el').forEach(el => revealIO.observe(el));
-
-    const countIO = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target;
-        countIO.unobserve(el);
-        const box = el.closest('.metric-box');
-        const target = parseInt(el.dataset.target, 10) || 0;
-        const prefix = el.dataset.prefix || '';
-        const suffix = el.dataset.suffix || '';
-        const duration = 1100;
-        const t0 = performance.now();
-
-        const gaugeArc = box ? box.querySelector('.metric-gauge-arc') : null;
-        const gaugeCheck = box ? box.querySelector('.metric-gauge-check') : null;
-        const sparkPath = box ? box.querySelector('.metric-spark-path') : null;
-        const hospDots = box ? Array.from(box.querySelectorAll('.hosp-dot')) : [];
-
-        function tick(now) {
-          const p = Math.min((now - t0) / duration, 1);
-          const eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = prefix + Math.round(target * eased) + suffix;
-
-          if (gaugeArc) {
-            const swept = 59.69 * 0.80 * eased;
-            gaugeArc.style.strokeDashoffset = (59.69 - swept).toFixed(2);
-          }
-          if (gaugeCheck && eased > 0.55) {
-            gaugeCheck.style.opacity = '1';
-          }
-          if (sparkPath) {
-            sparkPath.style.strokeDashoffset = String((90 * (1 - eased)).toFixed(1));
-          }
-          if (hospDots.length) {
-            const litCount = Math.round(hospDots.length * eased);
-            hospDots.forEach((d, idx) => {
-              if (idx < litCount) {
-                d.classList.add(idx === hospDots.length - 1 ? 'lit-accent' : 'lit');
-              }
-            });
-          }
-
-          if (p < 1) requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
-      });
-    }, { threshold: 0.25 });
-
-    document.querySelectorAll('.metric-num').forEach(el => countIO.observe(el));
   }
 
   /* ---------- 7. Spotlights, Continuous Gaussian iOS Dock, Portrait Tilt & Cursor Pill ---------- */
@@ -907,7 +850,7 @@
     // A section with no files is hidden, and so is its menu link.
     const hasContent = id => ((site.sections[id] || {}).files || []).length > 0;
     site.navigation = (site.navigation || []).filter(n => hasContent(n.id));
-    ['projects', 'experience', 'academic'].forEach(id => {
+    ['projects', 'experience', 'process', 'certificates', 'academic'].forEach(id => {
       if (!hasContent(id)) document.getElementById(id).remove();
     });
 
@@ -970,14 +913,11 @@
       return `<a class="${cls}" style="animation-delay:${delay}s" href="${q.url}" target="_blank" rel="noopener">${iconHtml}<span>${q.label}</span>${codeHtml}</a>`;
     }).join('');
 
-    // KPI Metrics with Data-Science Inline Visualizations
+    // Result numbers
     if (!(site.metrics || []).length) document.getElementById('metrics-strip').remove();
-    else document.getElementById('metrics-strip').innerHTML = (site.metrics || []).map((m, idx) => `
+    else document.getElementById('metrics-strip').innerHTML = site.metrics.map(m => `
       <div class="metric-box">
-        <div class="metric-head">
-          <div class="metric-num" data-target="${m.target}" data-prefix="${m.prefix || ''}" data-suffix="${m.suffix || ''}">0</div>
-          ${renderMetricVizSvg(idx)}
-        </div>
+        <div class="metric-head"><div class="metric-num">${m.value}</div></div>
         <div class="metric-lbl">${m.label}</div>
       </div>`).join('');
 
@@ -1009,6 +949,20 @@
           btn.setAttribute('aria-expanded', String(open));
         });
       });
+    }
+
+    // How I work
+    const processDocs = await loadDocs('process');
+    if (processDocs.length) {
+      setHead('process', 'process');
+      document.getElementById('process-list').innerHTML = processDocs.map(renderProcessStep).join('');
+    }
+
+    // Certificates
+    const certDocs = await loadDocs('certificates');
+    if (certDocs.length) {
+      setHead('certificates', 'cert');
+      document.getElementById('certificates-grid').innerHTML = certDocs.map(renderCertificate).join('');
     }
 
     // Education

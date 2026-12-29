@@ -334,7 +334,7 @@ a {
 
 .portrait-stage img {
   width: 100%;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 1;
   object-fit: cover;
   display: block;
   filter: contrast(1.03) saturate(0.93) brightness(0.99);
@@ -1219,9 +1219,9 @@ a {
 /* 6. Projects 3-Card Row + Interactive macOS-Style App Dock */
 .proj-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   align-items: stretch;
-  gap: 16px;
+  gap: 20px;
   margin-bottom: 20px;
 }
 
@@ -1357,9 +1357,92 @@ a {
 }
 
 /* 7. Academic Split */
+.proj-shot {
+  display: block;
+  margin: -22px -22px 20px;
+  border-bottom: 1px solid var(--line);
+  border-radius: 11px 11px 0 0;
+  overflow: hidden;
+}
+
+.proj-shot img,
+.cert-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.proj-card p strong {
+  color: var(--ink);
+}
+
+.proj-card .proj-stack {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+/* How I work: five steps on one line */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
+}
+
+.step {
+  border-top: 2px solid var(--accent-primary);
+  padding-top: 16px;
+}
+
+.step h3,
+.cert-card h3 {
+  font-family: var(--heading);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.step p {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.52;
+  color: var(--ink-soft);
+}
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.cert-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  color: inherit;
+  transition: border-color 0.25s ease;
+}
+
+.cert-card:hover {
+  border-color: var(--accent-primary);
+}
+
+.cert-card img {
+  aspect-ratio: 1000 / 707;
+  object-fit: cover;
+  border-bottom: 1px solid var(--line);
+}
+
+.cert-card > div {
+  padding: 18px 22px 20px;
+}
+
 .academic-split {
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
+  grid-template-columns: 1fr;
   gap: 20px;
   align-items: stretch;
 }
@@ -1372,6 +1455,7 @@ a {
 .kept-card {
   background: var(--card);
   border: 1px solid var(--line);
+  border-radius: 12px;
   padding: 26px;
   display: flex;
   flex-direction: column;
@@ -2624,5 +2708,19 @@ html[data-surface="lab"] .pkg-mail-btn {
   }
   .hero-sub-short {
     display: inline;
+  }
+}
+
+@media (max-width: 960px) {
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .proj-grid,
+  .cert-grid,
+  .steps {
+    grid-template-columns: 1fr;
   }
 }

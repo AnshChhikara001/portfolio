@@ -9,25 +9,117 @@
     "footerTaglineLink": "Template by Ahmad Albarqawi",
     "footerTaglineUrl": "https://github.com/Barqawiz/ahmadai"
   },
-  "heroSimulation": { "mode": "dag", "modes": ["dag"], "showSettings": false, "showHowTo": false },
+  "heroSimulation": {
+    "mode": "dag",
+    "modes": [
+      "dag"
+    ],
+    "showSettings": false,
+    "showHowTo": false
+  },
   "navigation": [
-    { "id": "projects", "label": "Projects" },
-    { "id": "experience", "label": "Open Source" },
-    { "id": "academic", "label": "Education" }
+    {
+      "id": "projects",
+      "label": "Projects"
+    },
+    {
+      "id": "experience",
+      "label": "Open Source"
+    },
+    {
+      "id": "process",
+      "label": "How I Work"
+    },
+    {
+      "id": "certificates",
+      "label": "Certificates"
+    },
+    {
+      "id": "academic",
+      "label": "Education"
+    }
   ],
   "quickLinks": [
-    { "label": "GitHub", "icon": "./assets/logos/github-mark.svg", "url": "https://github.com/AnshChhikara001" },
-    { "label": "LinkedIn", "icon": "./assets/logos/linkedin-mark.svg", "url": "https://www.linkedin.com/in/ansh-chhikara-961175369" },
-    { "label": "LeetCode", "url": "https://leetcode.com/u/Ansh_chhikara_01" }
+    {
+      "label": "GitHub",
+      "icon": "./assets/logos/github-mark.svg",
+      "url": "https://github.com/AnshChhikara001"
+    },
+    {
+      "label": "LinkedIn",
+      "icon": "./assets/logos/linkedin-mark.svg",
+      "url": "https://www.linkedin.com/in/ansh-chhikara-961175369"
+    },
+    {
+      "label": "X",
+      "icon": "./assets/logos/x-mark.svg",
+      "url": "https://x.com/Ansh_chhikara01"
+    },
+    {
+      "label": "LeetCode",
+      "url": "https://leetcode.com/u/Ansh_chhikara_01"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:chikaraansh0@gmail.com"
+    }
   ],
-  "metrics": [],
+  "metrics": [
+    {
+      "value": "18 → 0",
+      "label": "Successful attacks on an AI agent, out of 47 tried · mcp-guard"
+    },
+    {
+      "value": "93-97%",
+      "label": "Expected files found, against 69% with one search · repolens"
+    },
+    {
+      "value": "3 merged",
+      "label": "Pull requests in Jenkins and OWASP projects"
+    }
+  ],
   "sections": {
-    "projects": { "title": "Projects", "hint": "", "files": [] },
+    "projects": {
+      "title": "Projects",
+      "hint": "",
+      "files": [
+        "./content/projects/01-mcp-guard.md",
+        "./content/projects/02-repolens.md"
+      ]
+    },
     "experience": {
       "title": "Open Source",
-      "hint": "Click to expand",
-      "files": ["./content/experience/01-jenkins.md"]
+      "hint": "",
+      "files": [
+        "./content/experience/01-jenkins.md",
+        "./content/experience/02-owasp.md"
+      ]
     },
-    "academic": { "title": "Education", "hint": "", "files": ["./content/academic/01-btech.md"] }
+    "academic": {
+      "title": "Education",
+      "hint": "",
+      "files": [
+        "./content/academic/01-btech.md"
+      ]
+    },
+    "process": {
+      "title": "How I work with AI",
+      "hint": "",
+      "files": [
+        "./content/process/01-question.md",
+        "./content/process/02-spec.md",
+        "./content/process/03-tickets.md",
+        "./content/process/04-build.md",
+        "./content/process/05-review.md"
+      ]
+    },
+    "certificates": {
+      "title": "Certificates",
+      "hint": "",
+      "files": [
+        "./content/certificates/01-claude-code.md",
+        "./content/certificates/02-apna-college.md"
+      ]
+    }
   }
 }
