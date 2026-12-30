@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const CACHE_VER = '20261229d';
+  const CACHE_VER = '20261230a';
   const STORAGE_SURFACE_KEY = 'portfolio_surface';
   const STORAGE_SIM_MODE_KEY = 'portfolio_sim_mode';
 
@@ -207,7 +207,7 @@
           <path d="M5 8v12M5 8c0 6 5 8 12 8" />
           <circle cx="5" cy="5" r="3" /><circle cx="5" cy="23" r="3" /><circle cx="20" cy="16" r="3" />
         </g>`;
-      return `<svg class="metric-viz viz-merge" viewBox="0 0 108 36" width="108" height="36" aria-hidden="true">${[8, 44, 80].map(one).join('')}</svg>`;
+      return `<svg class="metric-viz viz-merge" viewBox="0 0 108 36" width="108" height="36" aria-hidden="true">${[0, 27, 54, 81].map(one).join('')}</svg>`;
     }
     return '';
   }
